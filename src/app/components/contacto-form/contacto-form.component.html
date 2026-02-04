@@ -1,0 +1,78 @@
+<div class="form-container">
+  <div class="form-card">
+    <h2>{{ titulo }}</h2>
+
+    <div class="loading" *ngIf="loading && esEdicion">
+      Cargando...
+    </div>
+
+    <form [formGroup]="contactoForm" (ngSubmit)="onSubmit()" *ngIf="!loading || !esEdicion">
+      <div class="form-group" *ngIf="!esEdicion">
+        <label for="rutContacto">RUT</label>
+        <input 
+          type="text" 
+          id="rutContacto" 
+          formControlName="rutContacto"
+          class="form-control"
+          placeholder="Ingrese el RUT">
+        <span class="error-text" *ngIf="contactoForm.get('rutContacto')?.touched && contactoForm.get('rutContacto')?.errors?.['required']">
+          El RUT es requerido
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="nombreContacto">Nombre</label>
+        <input 
+          type="text" 
+          id="nombreContacto" 
+          formControlName="nombreContacto"
+          class="form-control"
+          placeholder="Ingrese el nombre">
+        <span class="error-text" *ngIf="contactoForm.get('nombreContacto')?.touched && contactoForm.get('nombreContacto')?.errors?.['required']">
+          El nombre es requerido
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="abreviacion">Abreviación</label>
+        <input 
+          type="text" 
+          id="abreviacion" 
+          formControlName="abreviacion"
+          class="form-control"
+          placeholder="Ingrese la abreviación">
+      </div>
+
+      <div class="form-group">
+        <label for="telefono">Teléfono</label>
+        <input 
+          type="text" 
+          id="telefono" 
+          formControlName="telefono"
+          class="form-control"
+          placeholder="Ingrese el teléfono">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          formControlName="email"
+          class="form-control"
+          placeholder="Ingrese el email">
+      </div>
+
+      <div class="error-message" *ngIf="error">
+        {{ error }}
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="cancelar()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="contactoForm.invalid || loading">
+          {{ loading ? 'Guardando...' : 'Guardar' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

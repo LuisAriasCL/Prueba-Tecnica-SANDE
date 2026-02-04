@@ -1,0 +1,43 @@
+<div class="contactos-container">
+  <div class="header">
+    <h2>Listado de Contactos</h2>
+    <div class="header-actions">
+      <button class="btn btn-primary" *ngIf="puedeCrear()" (click)="nuevo()">Nuevo</button>
+      <button class="btn btn-secondary" (click)="logout()">Cerrar Sesión</button>
+    </div>
+  </div>
+
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <div class="loading" *ngIf="loading">
+    Cargando...
+  </div>
+
+  <table class="table" *ngIf="!loading && contactos.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>RUT</th>
+        <th>Nombre</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let contacto of contactos">
+        <td>{{ contacto.idContacto }}</td>
+        <td>{{ contacto.rutContacto }}</td>
+        <td>{{ contacto.nombreContacto }}</td>
+        <td class="actions">
+          <button class="btn btn-sm btn-edit" *ngIf="puedeEditar()" (click)="editar(contacto.idContacto)">Editar</button>
+          <button class="btn btn-sm btn-delete" *ngIf="puedeEliminar()" (click)="eliminar(contacto.idContacto)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="empty" *ngIf="!loading && contactos.length === 0">
+    No hay contactos registrados
+  </div>
+</div>
